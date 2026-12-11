@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 public class ProveedorController {
     @FXML
@@ -41,6 +42,7 @@ public class ProveedorController {
         btnLimpiar.setOnAction(event -> limpiarVentana());
         btnModificar.setOnAction(event -> modificarProveedor());
         btnEliminar.setOnAction(event -> eliminarProveedor());
+        btnVolver.setOnAction(event -> volver());
     }
     public void guardarProveedor() {
 
@@ -162,6 +164,10 @@ public class ProveedorController {
         alerta.setTitle("Gestión de proveedores");
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+    public void volver() {
+        Stage stage = (Stage) btnVolver.getScene().getWindow();
+        stage.close();
     }
 }
 
