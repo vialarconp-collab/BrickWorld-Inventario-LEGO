@@ -40,6 +40,7 @@ public class ProveedorController {
         btnAgregar.setOnAction(event -> guardarProveedor());
         btnLimpiar.setOnAction(event -> limpiarVentana());
         btnModificar.setOnAction(event -> modificarProveedor());
+        btnEliminar.setOnAction(event -> eliminarProveedor());
     }
     public void guardarProveedor() {
 
@@ -95,6 +96,41 @@ public class ProveedorController {
 
             if (modificado) {
                 mostrarAlerta("Proveedor modificado exitosamente");
+                limpiarVentana();
+                listarProveedores();
+            } else {
+                mostrarAlerta("No se encontró al proveedor");
+            }
+
+        } catch (Exception e) {
+            mostrarAlerta("Error: " + e.getMessage());
+        }
+    }
+    public void eliminarProveedor() {
+        try {
+            String rut = txtRut.getText().trim();
+
+            if (rut.isEmpty()) {
+                mostrarAlerta("Ingrese el RUT del proveedor");
+                return;
+            }
+
+            Alert confirmacion = new Alert(
+                    Alert.AlertType.CONFIRMATION);
+
+            confirmacion.setTitle("Eliminar proveedor");
+            confirmacion.setContentText(
+                    "¿Está seguro de eliminar al proveedor?");
+
+            if (confirmacion.showAndWait()
+                    .orElse(ButtonType.CANCEL) != ButtonType.OK) {
+                return;
+            }
+
+            boolean eliminado = dao.eliminar(rut);
+
+            if (eliminado) {
+                mostrarAlerta("Proveedor eliminado exitosamente");
                 limpiarVentana();
                 listarProveedores();
             } else {

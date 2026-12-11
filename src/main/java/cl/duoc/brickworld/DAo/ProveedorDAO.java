@@ -68,5 +68,16 @@ public class ProveedorDAO {
             return filas > 0;
         }
     }
+    public boolean eliminar(String rut) throws SQLException {
+        String query = "DELETE FROM proveedor WHERE rut=?";
 
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(query)) {
+
+            ps.setString(1, rut);
+
+            int filas = ps.executeUpdate();
+            return filas > 0;
+        }
+    }
 }
