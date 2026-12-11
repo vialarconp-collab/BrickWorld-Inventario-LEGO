@@ -39,6 +39,7 @@ public class ProveedorController {
 
         btnAgregar.setOnAction(event -> guardarProveedor());
         btnLimpiar.setOnAction(event -> limpiarVentana());
+        btnModificar.setOnAction(event -> modificarProveedor());
     }
     public void guardarProveedor() {
 
@@ -70,6 +71,41 @@ public class ProveedorController {
             mostrarAlerta("Error: " + e.getMessage());
         }
     }
+    public void modificarProveedor() {
+
+        try {
+            String rut = txtRut.getText().trim();
+            String empresa = txtEmpresa.getText().trim();
+            String telefono = txtTelefono.getText().trim();
+
+            if (rut.isEmpty() || rut.length() > 12
+                    || empresa.length() < 3
+                    || empresa.length() > 60
+                    || telefono.length() != 9) {
+
+                mostrarAlerta("Revise los datos ingresados");
+                return;
+            }
+
+            Proveedor proveedorModificado =
+                    new Proveedor(rut, empresa, telefono);
+
+            boolean modificado =
+                    dao.modificar(proveedorModificado);
+
+            if (modificado) {
+                mostrarAlerta("Proveedor modificado exitosamente");
+                limpiarVentana();
+                listarProveedores();
+            } else {
+                mostrarAlerta("No se encontró al proveedor");
+            }
+
+        } catch (Exception e) {
+            mostrarAlerta("Error: " + e.getMessage());
+        }
+    }
+
     public void listarProveedores() {
         try {
             tblProveedores.setItems(

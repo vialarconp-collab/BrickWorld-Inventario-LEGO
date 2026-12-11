@@ -50,4 +50,23 @@ public class ProveedorDAO {
 
         return proveedores;
     }
+    public boolean modificar(Proveedor proveedor)
+            throws SQLException {
+
+        String query = "UPDATE proveedor SET "
+                + "nombre_empresa=?, telefono=? WHERE rut=?";
+
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(query)) {
+
+            ps.setString(1, proveedor.getNombreEmpresa());
+            ps.setString(2, proveedor.getTelefono());
+            ps.setString(3, proveedor.getRut());
+
+            int filas = ps.executeUpdate();
+
+            return filas > 0;
+        }
+    }
+
 }
