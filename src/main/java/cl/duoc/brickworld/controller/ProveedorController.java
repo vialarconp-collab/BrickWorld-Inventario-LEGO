@@ -43,6 +43,7 @@ public class ProveedorController {
         btnModificar.setOnAction(event -> modificarProveedor());
         btnEliminar.setOnAction(event -> eliminarProveedor());
         btnVolver.setOnAction(event -> volver());
+        tblProveedores.getSelectionModel().selectedItemProperty().addListener((obs, anterior, actual) -> seleccionarProveedor());
     }
     public void guardarProveedor() {
 
@@ -168,6 +169,15 @@ public class ProveedorController {
     public void volver() {
         Stage stage = (Stage) btnVolver.getScene().getWindow();
         stage.close();
+    }
+    public void seleccionarProveedor() {
+        Proveedor proveedor = tblProveedores.getSelectionModel().getSelectedItem();
+
+        if (proveedor != null) {
+            txtRut.setText(proveedor.getRut());
+            txtEmpresa.setText(proveedor.getNombreEmpresa());
+            txtTelefono.setText(proveedor.getTelefono());
+        }
     }
 }
 
