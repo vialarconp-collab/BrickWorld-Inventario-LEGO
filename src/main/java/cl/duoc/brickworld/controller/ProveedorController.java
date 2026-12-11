@@ -1,4 +1,96 @@
 package cl.duoc.brickworld.controller;
 
+import cl.duoc.brickworld.DAo.ProveedorDAO;
+import cl.duoc.brickworld.modelo.Proveedor;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+
 public class ProveedorController {
+    @FXML
+    private TextField txtRut, txtEmpresa, txtTelefono;
+
+    @FXML
+    private Button btnAgregar, btnModificar,
+            btnEliminar, btnLimpiar, btnVolver;
+
+    @FXML
+    private TableView<Proveedor> tblProveedores;
+
+    @FXML
+    private TableColumn<Proveedor, String>
+            colRut, colEmpresa, colTelefono;
+
+    ProveedorDAO dao = new ProveedorDAO();
+
+    public void initialize() {
+
+        colRut.setCellValueFactory(
+                new PropertyValueFactory<>("rut"));
+
+        colEmpresa.setCellValueFactory(
+                new PropertyValueFactory<>("nombreEmpresa"));
+
+        colTelefono.setCellValueFactory(
+                new PropertyValueFactory<>("telefono"));
+
+        listarProveedores();
+
+        btnAgregar.setOnAction(event -> guardarProveedor());
+        btnLimpiar.setOnAction(event -> limpiarVentana());
+    }
+    public void guardarProveedor() {
+
+        try {
+            String rut = txtRut.getText().trim();
+            String empresa = txtEmpresa.getText().trim();
+            String telefono = txtTelefono.getText().trim();
+
+            if (rut.isEmpty() || rut.length() > 12
+                    || empresa.length() < 3
+                    || empresa.length() > 60
+                    || telefono.length() != 9) {
+
+                mostrarAlerta("Revise los datos ingresados");
+                return;
+            }
+
+            Proveedor proveedor =
+                    new Proveedor(rut, empresa, telefono);
+
+            dao.insertar(proveedor);
+
+            mostrarAlerta("Proveedor guardado exitosamente");
+
+            listarProveedores();
+            limpiarVentana();
+
+        } catch (Exception e) {
+            mostrarAlerta("Error: " + e.getMessage());
+        }
+    }
+    public void listarProveedores() {
+        try {
+            tblProveedores.setItems(
+                    FXCollections.observableArrayList(dao.listar()));
+        } catch (Exception e) {
+            mostrarAlerta("Error: " + e.getMessage());
+        }
+    }
+
+    public void limpiarVentana() {
+        txtRut.clear();
+        txtEmpresa.clear();
+        txtTelefono.clear();
+    }
+
+    public void mostrarAlerta(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("Gestión de proveedores");
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
 }
+
+
