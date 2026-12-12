@@ -1,6 +1,7 @@
 package cl.duoc.brickworld.controller;
 
-import cl.duoc.brickworld.DAo.ProveedorDAO;
+import cl.duoc.brickworld.dao.ProveedorDAO;
+import cl.duoc.brickworld.dao.ProveedorDAOimpl;
 import cl.duoc.brickworld.modelo.Proveedor;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -23,7 +24,7 @@ public class ProveedorController {
     private TableColumn<Proveedor, String>
             colRut, colEmpresa, colTelefono;
 
-    ProveedorDAO dao = new ProveedorDAO();
+    private final ProveedorDAO dao = new ProveedorDAOimpl();
 
     public void initialize() {
 
@@ -158,6 +159,7 @@ public class ProveedorController {
         txtRut.clear();
         txtEmpresa.clear();
         txtTelefono.clear();
+        tblProveedores.getSelectionModel().clearSelection();
     }
 
     public void mostrarAlerta(String mensaje) {
