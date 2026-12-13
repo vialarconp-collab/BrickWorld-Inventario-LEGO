@@ -86,7 +86,8 @@ public class ProveedorController {
             if (rut.isEmpty() || rut.length() > 12
                     || empresa.length() < 3
                     || empresa.length() > 60
-                    || telefono.length() != 9) {
+                    || telefono.length() != 9
+                    || telefono.matches("\\d{9}")){
 
                 mostrarAlerta("Revise los datos ingresados");
                 return;
