@@ -41,6 +41,7 @@ CREATE TABLE producto (
                           stock INT NOT NULL,
                           estado VARCHAR(20) NOT NULL,
                           rut_proveedor VARCHAR(12) NOT NULL,
+                          tipo ENUM('SET', 'MINIFIGURA') NOT NULL,
 
                           CONSTRAINT pk_producto PRIMARY KEY (codigo),
 

@@ -41,7 +41,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                     SetLego set = (SetLego) producto;
                     String querySet =
                             "INSERT INTO set_lego " +
-                                    "(codigo_producto, cantidad_piezas, edad_recomendada) " +
+                                    "(codigo, cantidad_piezas, edad_recomendada) " +
                                     "VALUES (?, ?, ?)";
 
 
@@ -57,7 +57,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                     Minifigura mini = (Minifigura) producto;
 
                     String queryMini = "INSERT INTO minifigura " +
-                                "(codigo_producto, personaje, rareza) " +
+                                "(codigo, personaje, rareza) " +
                                 "VALUES(?, ?, ?)";
 
                     try (PreparedStatement psMini = conexion.prepareStatement(queryMini)){
@@ -92,7 +92,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                 Proveedor proveedor = proveedorDAOimpl.buscarPorRut(rutProveedor);
 
                 if ("SET".equals(tipo)) {
-                    String querySet = "SELECT * FROM set_lego WHERE codigo_producto = ?";
+                    String querySet = "SELECT * FROM set_lego WHERE codigo = ?";
 
                     try (PreparedStatement psSet = conexion.prepareStatement(querySet)) {
                         psSet.setString(1, codigo);
@@ -113,7 +113,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                     }
                 } else if ("MINIFIGURA".equals(tipo)) {
 
-                    String queryMini = "SELECT * FROM minifigura WHERE codigo_producto = ?";
+                    String queryMini = "SELECT * FROM minifigura WHERE codigo = ?";
                     try (PreparedStatement psMini = conexion.prepareStatement(queryMini)) {
                         psMini.setString(1, codigo);
 
@@ -163,7 +163,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                     Proveedor proveedor = proveedorDAOimpl.buscarPorRut(rutProveedor);
                     if ("SET".equals(tipo)) {
 
-                        String querySet = "SELECT * FROM set_lego WHERE codigo_producto = ?";
+                        String querySet = "SELECT * FROM set_lego WHERE codigo = ?";
 
                         try (PreparedStatement psSet = conexion.prepareStatement(querySet)) {
                             psSet.setString(1, codigo);
@@ -184,7 +184,7 @@ public class ProductoDAOimpl implements ProductoDAO{
 
                     if ("MINIFIGURA".equals(tipo)) {
 
-                        String queryMini = "SELECT * FROM minifigura WHERE codigo_producto = ?";
+                        String queryMini = "SELECT * FROM minifigura WHERE codigo = ?";
 
                         try (PreparedStatement psMini = conexion.prepareStatement(queryMini)) {
 
@@ -252,7 +252,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                 SetLego set = (SetLego) producto;
                 String querySet = "UPDATE set_lego SET " +
                         "cantidad_piezas = ?, edad_recomendada = ? " +
-                        "WHERE codigo_producto = ?";
+                        "WHERE codigo = ?";
                 try (PreparedStatement psSet = conexion.prepareStatement(querySet)) {
                     psSet.setInt(1, set.getCantidadPiezas());
                     psSet.setInt(2, set.getEdadRecomendada());
@@ -265,7 +265,7 @@ public class ProductoDAOimpl implements ProductoDAO{
                 Minifigura mini = (Minifigura) producto;
                 String queryMini = "UPDATE minifigura SET " +
                         "personaje = ?, rareza = ? " +
-                        "WHERE codigo_producto = ?";
+                        "WHERE codigo = ?";
                 try (PreparedStatement psMini = conexion.prepareStatement(queryMini)) {
                     psMini.setString(1, mini.getPersonaje());
                     psMini.setString(2, mini.getRareza());
