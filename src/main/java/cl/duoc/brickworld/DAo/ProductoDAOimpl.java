@@ -1,4 +1,4 @@
-package cl.duoc.brickworld.DAo;
+package cl.duoc.brickworld.dao;
 
 import cl.duoc.brickworld.bbdd.ConexionBD;
 import cl.duoc.brickworld.modelo.Minifigura;

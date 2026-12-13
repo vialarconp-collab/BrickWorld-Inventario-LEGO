@@ -1,4 +1,4 @@
-package cl.duoc.brickworld.DAo;
+package cl.duoc.brickworld.dao;
 
 import cl.duoc.brickworld.bbdd.ConexionBD;
 import cl.duoc.brickworld.modelo.Proveedor;
@@ -34,8 +34,13 @@ public class ProveedorDAOimpl implements ProveedorDAO {
 
         List<Proveedor> proveedores = new ArrayList<>();
 
-        String query = "SELECT * FROM proveedor " +
-                "ORDER BY nombre_empresa";
+        String query =
+                "SELECT p.rut, p.nombre_empresa, p.telefono, " +
+                        "COUNT(pr.codigo) AS productos " +
+                        "FROM proveedor p " +
+                        "LEFT JOIN producto pr ON p.rut = pr.rut_proveedor " +
+                        "GROUP BY p.rut, p.nombre_empresa, p.telefono " +
+                        "ORDER BY p.nombre_empresa";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(query);
@@ -45,7 +50,8 @@ public class ProveedorDAOimpl implements ProveedorDAO {
                 proveedores.add(new Proveedor(
                         rs.getString("rut"),
                         rs.getString("nombre_empresa"),
-                        rs.getString("telefono")
+                        rs.getString("telefono"),
+                        rs.getInt("productos")
                 ));
             }
         }
