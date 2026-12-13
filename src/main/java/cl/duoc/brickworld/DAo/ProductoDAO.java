@@ -1,4 +1,4 @@
-package cl.duoc.brickworld.dao;
+package cl.duoc.brickworld.DAo;
 
 import cl.duoc.brickworld.modelo.Producto;
 import java.sql.SQLException;

@@ -1,6 +1,6 @@
 package cl.duoc.brickworld.controller;
 
-import cl.duoc.brickworld.dao.*;
+import cl.duoc.brickworld.DAo.*;
 import cl.duoc.brickworld.modelo.Minifigura;
 import cl.duoc.brickworld.modelo.Producto;
 import cl.duoc.brickworld.modelo.Proveedor;

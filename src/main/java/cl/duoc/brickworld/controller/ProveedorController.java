@@ -1,7 +1,7 @@
 package cl.duoc.brickworld.controller;
 
-import cl.duoc.brickworld.dao.ProveedorDAO;
-import cl.duoc.brickworld.dao.ProveedorDAOimpl;
+import cl.duoc.brickworld.DAo.ProveedorDAO;
+import cl.duoc.brickworld.DAo.ProveedorDAOimpl;
 import cl.duoc.brickworld.modelo.Proveedor;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
