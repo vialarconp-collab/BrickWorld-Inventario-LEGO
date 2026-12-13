@@ -2,15 +2,27 @@ package cl.duoc.brickworld.modelo;
 
 public class Proveedor {
 
-    private String rut, nombreEmpresa, telefono;
+    private String rut;
+    private String nombreEmpresa;
+    private String telefono;
+    private int cantidadProductos;
 
     public Proveedor() {
     }
 
+    // Constructor para crear proveedores
     public Proveedor(String rut, String nombreEmpresa, String telefono) {
-        setRut(rut);
-        setNombreEmpresa(nombreEmpresa);
-        setTelefono(telefono);
+        this.rut = rut;
+        this.nombreEmpresa = nombreEmpresa;
+        this.telefono = telefono;
+    }
+
+    // Constructor para listar proveedores con cantidad de productos
+    public Proveedor(String rut, String nombreEmpresa, String telefono, int productos) {
+        this.rut = rut;
+        this.nombreEmpresa = nombreEmpresa;
+        this.telefono = telefono;
+        this.cantidadProductos = productos;
     }
 
     public String getRut() {
@@ -37,8 +49,17 @@ public class Proveedor {
         this.telefono = telefono;
     }
 
+    public int getProductos() {
+        return cantidadProductos;
+    }
+
+    public void setProductos(int productos) {
+        this.cantidadProductos = productos;
+    }
+
     @Override
     public String toString() {
         return nombreEmpresa;
     }
+
 }

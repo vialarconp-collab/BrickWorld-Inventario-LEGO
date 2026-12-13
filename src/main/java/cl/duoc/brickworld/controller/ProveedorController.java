@@ -1,7 +1,7 @@
 package cl.duoc.brickworld.controller;
 
-import cl.duoc.brickworld.DAo.ProveedorDAO;
-import cl.duoc.brickworld.DAo.ProveedorDAOimpl;
+import cl.duoc.brickworld.dao.ProveedorDAO;
+import cl.duoc.brickworld.dao.ProveedorDAOimpl;
 import cl.duoc.brickworld.modelo.Proveedor;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -21,8 +21,16 @@ public class ProveedorController {
     private TableView<Proveedor> tblProveedores;
 
     @FXML
-    private TableColumn<Proveedor, String>
-            colRut, colEmpresa, colTelefono;
+    private TableColumn<Proveedor, String> colRut;
+
+    @FXML
+    private TableColumn<Proveedor, String> colEmpresa;
+
+    @FXML
+    private TableColumn<Proveedor, String> colTelefono;
+
+    @FXML
+    private TableColumn<Proveedor, Integer> colCantidadProductos;
 
     private final ProveedorDAO dao = new ProveedorDAOimpl();
 
@@ -36,6 +44,8 @@ public class ProveedorController {
 
         colTelefono.setCellValueFactory(
                 new PropertyValueFactory<>("telefono"));
+        colCantidadProductos.setCellValueFactory(
+                new PropertyValueFactory<>("productos"));
 
         listarProveedores();
 
@@ -87,6 +97,7 @@ public class ProveedorController {
                     || empresa.length() < 3
                     || empresa.length() > 60
                     || telefono.length() != 9
+                    //PARA VALIDAR QUE NO HAYAN CARECTERS DIFERENTES DE NUMEROS
                     || telefono.matches("\\d{9}")){
 
                 mostrarAlerta("Revise los datos ingresados");

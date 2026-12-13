@@ -1,6 +1,6 @@
 package cl.duoc.brickworld.controller;
 
-import cl.duoc.brickworld.DAo.*;
+import cl.duoc.brickworld.BrickWorldApp.*;
 import cl.duoc.brickworld.modelo.Minifigura;
 import cl.duoc.brickworld.modelo.Producto;
 import cl.duoc.brickworld.modelo.Proveedor;
@@ -11,6 +11,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import cl.duoc.brickworld.dao.ProductoDAO;
+import cl.duoc.brickworld.dao.ProductoDAOimpl;
+import cl.duoc.brickworld.dao.ProveedorDAO;
+import cl.duoc.brickworld.dao.ProveedorDAOimpl;
 
 public class ProductoController {
 
@@ -113,6 +117,7 @@ public class ProductoController {
                 "SET",
                 "MINIFIGURA"
         );
+        cbTipo.setOnAction(e -> actualizarCampos());
         cbEstado.getItems().addAll(
                 "Activo",
                 "Suspendido",
@@ -160,36 +165,98 @@ public class ProductoController {
 
     public void guardarProducto() {
 
-        try { String codigo = txtCodigo.getText().trim();
+        try {
+            String codigo = txtCodigo.getText().trim();
             String nombre = txtNombre.getText().trim();
+            //Validaciones de campos
+            if (codigo.isEmpty()
+                    || nombre.isEmpty()
+                    || txtPrecioBase.getText().trim().isEmpty()
+                    || txtStock.getText().trim().isEmpty()) {
 
-            int precioBase = Integer.parseInt(txtPrecioBase.getText());
-            int stock = Integer.parseInt(txtStock.getText());
-            String estado = cbEstado.getValue().toString();
-            String tipo = cbTipo.getValue().toString();
-            Proveedor proveedor = cbProveedor.getValue();
-
-            if (codigo.isEmpty() || nombre.isEmpty() || proveedor == null) {
-                mostrarAlerta("Complete todos los campos.");
+                mostrarAlerta("Complete todos los campos obligatorios.");
                 return;
             }
+
+            if (cbTipo.getValue() == null) {
+                mostrarAlerta("Seleccione el tipo de producto.");
+                return;
+            }
+
+            if (cbEstado.getValue() == null) {
+                mostrarAlerta("Seleccione el estado.");
+                return;
+            }
+
+            if (cbProveedor.getValue() == null) {
+                mostrarAlerta("Seleccione un proveedor.");
+                return;
+            }
+
+            // Validaciones de longitud
+            if (codigo.length() < 3 || codigo.length() > 8) {
+                mostrarAlerta("El código debe tener entre 3 y 8 caracteres.");
+                return;
+            }
+
+            if (nombre.length() < 3 || nombre.length() > 50) {
+                mostrarAlerta("El nombre debe tener entre 3 y 50 caracteres.");
+                return;
+            }
+            int precioBase;
+            int stock;
+
+            try {
+                precioBase = Integer.parseInt(txtPrecioBase.getText());
+                stock = Integer.parseInt(txtStock.getText());
+            } catch (NumberFormatException e) {
+                mostrarAlerta("Precio y Stock deben ser números.");
+                return;
+            }
+
+            if (precioBase <= 0) {
+                mostrarAlerta("El precio debe ser mayor a 0.");
+                return;
+            }
+            if (stock < 0) {
+                mostrarAlerta("El stock no puede ser negativo.");
+                return;
+            }
+            String estado = cbEstado.getValue();
+            String tipo = cbTipo.getValue();
+            Proveedor proveedor = cbProveedor.getValue();
+
             if (dao.buscarPorCodigo(codigo) != null) {
                 mostrarAlerta("Ya existe un producto con ese código.");
                 return;
             }
 
+            // SET
+
             if ("SET".equals(tipo)) {
 
-                int cantidadPiezas =
-                        Integer.parseInt(txtCantidadPiezas.getText());
-                int edad =
-                        Integer.parseInt(txtEdadRecomendada.getText());
+                if (txtCantidadPiezas.getText().trim().isEmpty()
+                        || txtEdadRecomendada.getText().trim().isEmpty()) {
+
+                    mostrarAlerta("Complete todos los datos del Set.");
+                    return;
+                }
+
+                int cantidadPiezas;
+                int edad;
+
+                try {
+                    cantidadPiezas = Integer.parseInt(txtCantidadPiezas.getText());
+                    edad = Integer.parseInt(txtEdadRecomendada.getText());
+                } catch (NumberFormatException e) {
+                    mostrarAlerta("Cantidad de piezas y edad deben ser numéricos.");
+                    return;
+                }
 
                 if (cantidadPiezas < 100 || cantidadPiezas > 10000) {
                     mostrarAlerta("La cantidad de piezas debe estar entre 100 y 10000.");
                     return;
                 }
-
                 if (edad < 4 || edad > 18) {
                     mostrarAlerta("La edad recomendada debe estar entre 4 y 18 años.");
                     return;
@@ -205,21 +272,28 @@ public class ProductoController {
                         cantidadPiezas,
                         edad
                 );
-
                 dao.insertar(set);
-            } else {
+            }
+            // MINIFIGURA
+            else {
 
                 String personaje = txtPersonaje.getText().trim();
-                String rareza = cbRareza.getValue().toString();
 
-                if(personaje.isEmpty()){
-                    mostrarAlerta("el personaje es obligatorio");
+                if (personaje.isEmpty()) {
+                    mostrarAlerta("El personaje es obligatorio.");
                     return;
                 }
                 if (personaje.length() < 3 || personaje.length() > 40) {
                     mostrarAlerta("El personaje debe tener entre 3 y 40 caracteres.");
                     return;
                 }
+
+                if (cbRareza.getValue() == null) {
+                    mostrarAlerta("Seleccione una rareza.");
+                    return;
+                }
+
+                String rareza = cbRareza.getValue();
 
                 Minifigura mini = new Minifigura(
                         codigo,
@@ -233,7 +307,6 @@ public class ProductoController {
                 );
                 dao.insertar(mini);
             }
-
             mostrarAlerta("Producto registrado correctamente.");
             listarProductos();
             limpiarVentana();
@@ -452,6 +525,23 @@ public class ProductoController {
                 txtCantidadPiezas.clear();
                 txtEdadRecomendada.clear();
             }
+        }
+    }
+
+    public void actualizarCampos() {
+
+        if ("SET".equals(cbTipo.getValue())) {
+
+            txtPersonaje.setDisable(true);
+            cbRareza.setDisable(true);
+
+            txtPersonaje.clear();
+            cbRareza.setValue(null);
+
+        } else {
+
+            txtPersonaje.setDisable(false);
+            cbRareza.setDisable(false);
         }
     }
 
